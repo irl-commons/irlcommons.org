@@ -1,6 +1,8 @@
+// A moved page's data-moved names the page file it moved to; pages are served without ".html", the home page at "./".
 export function movedUrl(target: string | null, hash: string) {
   if (!target || !/^[a-z0-9-]+\.html$/.test(target)) return null;
-  return target + (/^#[A-Za-z0-9_-]+$/.test(hash || "") ? hash : "");
+  const page = target.replace(/\.html$/, "");
+  return (page === "index" ? "./" : page) + (/^#[A-Za-z0-9_-]+$/.test(hash || "") ? hash : "");
 }
 
 export function hashId(hash: string | null) {
