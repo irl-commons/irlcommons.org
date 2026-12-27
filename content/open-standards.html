@@ -36,6 +36,12 @@
           <dd>The devices in one show agree on which device is in charge. So a stream can move from your PC to your phone to your backpack, and a friend or a guest can join. Each person chooses what the others see. Anyone allowed can hide the picture at once.</dd>
           <dd class="os-state">Published, v0 · No app uses it yet · <a href="https://github.com/irl-commons/stream-session">github.com/irl-commons/stream-session</a></dd>
         </div>
+        <div id="srtla2">
+          <dt>srtla2 <span class="tag">Draft</span></dt>
+          <dd class="os-q">How does SRTLA work today?</dd>
+          <dd>SRTLA sends one stream over several connections at once. BELABOX created it, and many IRL apps and receivers use it. This is an independent description of version 2, with a page that compares the programs that use it and tests for senders and receivers.</dd>
+          <dd class="os-state">Published, open for comments · <a href="https://srtla2.irlcommons.org/">srtla2.irlcommons.org</a> · <a href="https://srtla2.irlcommons.org/implementations/">Implementations</a> · <a href="https://github.com/irl-commons/srtla2-tests">Tests</a></dd>
+        </div>
         <div id="stream-components">
           <dt>stream-components <span class="tag">Proposal</span></dt>
           <dd class="os-q">Who's around, who trusts whom, what goes where?</dd>
@@ -43,7 +49,7 @@
           <dd class="os-state">Designed, not published yet</dd>
         </div>
       </dl>
-      <p class="meta read">They sit next to anyone's app, statistics or API, not in place of them. Licences: MIT for the formats and their tools, CC BY 4.0 for the data.</p>
+      <p class="meta read">They sit next to anyone's app, statistics or API, not in place of them. Licences: MIT for the formats and their tools, CC BY 4.0 for the data and the SRTLA text.</p>
     </section>
 
     <section class="part" id="comments" aria-labelledby="comments-h">
@@ -62,7 +68,7 @@
       </div>
       <h3 class="story-h">Where to write</h3>
       <ul class="bul read">
-        <li><strong>On GitHub:</strong> each repository has a "Feedback from makers and integrators" discussion: <a href="https://github.com/irl-commons/irl-commons/discussions/8">irl-commons</a>, <a href="https://github.com/irl-commons/stream-status/discussions/2">stream-status</a>, <a href="https://github.com/irl-commons/stream-session/discussions/2">stream-session</a>.</li>
+        <li><strong>On GitHub:</strong> these repositories have a "Feedback from makers and integrators" discussion: <a href="https://github.com/irl-commons/irl-commons/discussions/8">irl-commons</a>, <a href="https://github.com/irl-commons/stream-status/discussions/2">stream-status</a>, <a href="https://github.com/irl-commons/stream-session/discussions/2">stream-session</a>. For srtla2, <a href="https://github.com/irl-commons/srtla2/issues">open an issue</a>.</li>
         <li><strong>By email:</strong> <a href="mailto:hello@irlcommons.org">hello@irlcommons.org</a>, if you'd rather not post in public.</li>
         <li><strong>On Discord:</strong> <a href="https://discord.gg/KChVwU6fjk">the project's Discord server</a>.</li>
       </ul>
@@ -79,6 +85,7 @@
       <h2 id="credits-h">Built on earlier work</h2>
       <dl class="ruled credits">
         <div><dt><a href="https://github.com/NOALBS/nginx-obs-automatic-low-bitrate-switching">NOALBS</a></dt><dd>The open-source scene switcher many IRL streamers run. It reads the stats of the common receivers, and it is the closest thing to a shared status format in IRL streaming today. stream-status and stream-session are meant to sit next to it.</dd></div>
+        <div><dt><a href="https://github.com/BELABOX/srtla">BELABOX</a></dt><dd>It created SRTLA, which the srtla2 draft describes.</dd></div>
         <div><dt>IRLToolkit</dt><dd>Its ingest sharing for cloud OBS, where both sides agree and access runs out by itself by default, shaped how stream-session lets guests in.</dd></div>
         <div><dt>OBS Studio</dt><dd>Its broadcast performance metrics, carried inside the video, are the model for stream-status's in-band form.</dd></div>
         <div><dt>Broadcast and monitoring</dt><dd>AMWA NMOS, Prometheus Alertmanager, the IETF alarm model, Kubernetes conditions, Nagios, OpenTelemetry and CloudEvents.</dd></div>
