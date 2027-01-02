@@ -150,7 +150,7 @@ test('Pages answer at addresses without .html; old .html addresses answer 301 to
  }finally{await server.close();}
 });
 
-test('Links to pages of either site drop .html; other links stay as written', async()=>{
+test('Links to pages of either site drop .html, and local links start at the site root', async()=>{
  const {execFileSync}=await import('node:child_process');
  const out=execFileSync('python3',['-c',`
 import sys; sys.path.insert(0, 'shared')
@@ -163,8 +163,8 @@ print(clean_links('<a href="https://example.com/a.html">f</a> <a href="assets/x.
 `]).toString().trim().split('\n');
  assert.deepEqual(out,[
   'https://howtoirl.org/ https://howtoirl.org/help',
-  '<a href="./">a</a> <a href="./#x">b</a> <a href="glossary#srt">c</a> <a href="help?tab=1">d</a>',
+  '<a href="/">a</a> <a href="/#x">b</a> <a href="/glossary#srt">c</a> <a href="/help?tab=1">d</a>',
   '<a href="https://irlcommons.org/standards#shared">e</a> <link rel="canonical" href="https://howtoirl.org/">',
   'changes=On%20https%3A%2F%2Fhowtoirl.org%2Fcloud%3A%20 data-copy="https://howtoirl.org/cloud"',
-  '<a href="https://example.com/a.html">f</a> <a href="assets/x.css">g</a> <a href="https://howtoirl.org/assets/share/a.png">h</a>']);
+  '<a href="https://example.com/a.html">f</a> <a href="/assets/x.css">g</a> <a href="https://howtoirl.org/assets/share/a.png">h</a>']);
 });
